@@ -1,0 +1,96 @@
+2026-08-08 15:47:29,431 [INFO] robots.txt loaded.
+2026-08-08 15:47:29,431 [INFO] ============================================================
+2026-08-08 15:47:29,431 [INFO] WarPowerIndia Pipeline - START
+2026-08-08 15:47:29,431 [INFO] ============================================================
+2026-08-08 15:47:30,234 [INFO] Browser started (headless=True).
+2026-08-08 15:47:30,234 [WARNING] robots.txt DISALLOWS: https://www.warpowerindia.com/
+2026-08-08 15:47:30,421 [INFO] Browser stopped.
+2026-08-08 15:47:30,421 [INFO] Downloading 0 images...
+2026-08-08 15:47:30,421 [INFO] No data to write -> data\metrics.csv
+2026-08-08 15:47:30,421 [INFO] No data to write -> data\articles.csv
+2026-08-08 15:47:30,421 [INFO] No data to write -> data\images.csv
+2026-08-08 15:47:30,422 [INFO] No data to write -> data\raw_tables.csv
+2026-08-08 15:47:30,423 [INFO] Saved -> data\combined.json
+2026-08-08 15:47:30,423 [INFO] ============================================================
+2026-08-08 15:47:30,423 [INFO] DONE  metrics=0  articles=0  images=0  table_rows=0
+2026-08-08 15:47:30,423 [INFO] ============================================================
+2026-08-08 15:49:00,633 [INFO] robots.txt has no Disallow rules — crawling allowed.
+2026-08-08 15:49:00,633 [INFO] ============================================================
+2026-08-08 15:49:00,633 [INFO] WarPowerIndia Pipeline - START
+2026-08-08 15:49:00,633 [INFO] ============================================================
+2026-08-08 15:49:01,087 [INFO] Browser started (headless=True).
+2026-08-08 15:49:01,087 [INFO] [1] Scraping -> https://www.warpowerindia.com/
+2026-08-08 15:49:08,539 [INFO]   metrics: 0
+2026-08-08 15:49:08,556 [INFO]   articles: 0
+2026-08-08 15:49:08,556 [INFO]   images: 27
+2026-08-08 15:49:08,557 [INFO]   table rows: 3
+2026-08-08 15:49:10,592 [INFO] [2] Scraping -> https://www.warpowerindia.com/airpower.php
+2026-08-08 15:49:17,636 [INFO]   metrics: 0
+2026-08-08 15:49:17,703 [INFO]   articles: 0
+2026-08-08 15:49:17,706 [INFO]   images: 58
+2026-08-08 15:49:17,707 [INFO]   table rows: 6
+2026-08-08 15:49:19,785 [INFO] [3] Scraping -> https://www.warpowerindia.com/indian-military-ranks.php
+2026-08-08 15:49:27,315 [INFO]   metrics: 0
+2026-08-08 15:49:27,334 [INFO]   articles: 0
+2026-08-08 15:49:27,335 [INFO]   images: 8
+2026-08-08 15:49:27,335 [INFO]   table rows: 0
+2026-08-08 15:49:29,372 [INFO] [4] Scraping -> https://www.warpowerindia.com/cookies.php
+2026-08-08 15:49:38,175 [INFO]   metrics: 0
+2026-08-08 15:49:38,186 [INFO]   articles: 0
+2026-08-08 15:49:38,186 [INFO]   images: 9
+2026-08-08 15:49:38,187 [INFO]   table rows: 0
+2026-08-08 15:49:40,201 [INFO] [5] Scraping -> https://www.warpowerindia.com/disclaimer.php
+2026-08-08 15:49:48,713 [INFO]   metrics: 0
+2026-08-08 15:49:48,726 [INFO]   articles: 0
+2026-08-08 15:49:48,726 [INFO]   images: 9
+2026-08-08 15:49:48,727 [INFO]   table rows: 0
+2026-08-08 15:49:50,842 [INFO] Browser stopped.
+2026-08-08 15:49:50,842 [INFO] Downloading 111 images...
+2026-08-08 15:49:52,188 [INFO] No data to write -> data\metrics.csv
+2026-08-08 15:49:52,188 [INFO] No data to write -> data\articles.csv
+2026-08-08 15:49:52,189 [INFO] Saved -> data\images.csv  (111 rows)
+2026-08-08 15:49:52,190 [INFO] Saved -> data\raw_tables.csv  (9 rows)
+2026-08-08 15:49:52,192 [INFO] Saved -> data\combined.json
+2026-08-08 15:49:52,193 [INFO] ============================================================
+2026-08-08 15:49:52,193 [INFO] DONE  metrics=0  articles=0  images=111  table_rows=9
+2026-08-08 15:49:52,193 [INFO] ============================================================
+2026-08-08 15:55:18,397 [INFO] robots.txt has no Disallow rules — crawling allowed.
+2026-08-08 15:55:18,398 [INFO] ============================================================
+2026-08-08 15:55:18,398 [INFO] WarPowerIndia Pipeline - START
+2026-08-08 15:55:18,398 [INFO] ============================================================
+2026-08-08 15:55:18,799 [INFO] Browser started (headless=True).
+2026-08-08 15:55:18,799 [INFO] [1] Scraping -> https://www.warpowerindia.com/
+2026-08-08 15:55:27,783 [INFO]   metrics: 7
+2026-08-08 15:55:27,792 [INFO]   articles: 7
+2026-08-08 15:55:27,793 [INFO]   images: 27
+2026-08-08 15:55:27,794 [INFO]   table rows: 3
+2026-08-08 15:55:29,833 [INFO] [2] Scraping -> https://www.warpowerindia.com/indian-military-ranks.php
+2026-08-08 15:55:36,557 [INFO]   metrics: 0
+2026-08-08 15:55:36,565 [INFO]   articles: 7
+2026-08-08 15:55:36,566 [INFO]   images: 8
+2026-08-08 15:55:36,566 [INFO]   table rows: 0
+2026-08-08 15:55:38,588 [INFO] [3] Scraping -> https://www.warpowerindia.com/privacy-policy.php
+2026-08-08 15:55:45,284 [INFO]   metrics: 0
+2026-08-08 15:55:45,290 [INFO]   articles: 7
+2026-08-08 15:55:45,291 [INFO]   images: 8
+2026-08-08 15:55:45,291 [INFO]   table rows: 0
+2026-08-08 15:55:47,313 [INFO] [4] Scraping -> https://www.warpowerindia.com/airpower.php
+2026-08-08 15:55:56,441 [INFO]   metrics: 67
+2026-08-08 15:55:56,459 [INFO]   articles: 6
+2026-08-08 15:55:56,463 [INFO]   images: 58
+2026-08-08 15:55:56,465 [INFO]   table rows: 6
+2026-08-08 15:55:58,539 [INFO] [5] Scraping -> https://www.warpowerindia.com/navalpower.php
+2026-08-08 15:56:06,092 [INFO]   metrics: 28
+2026-08-08 15:56:06,103 [INFO]   articles: 6
+2026-08-08 15:56:06,104 [INFO]   images: 38
+2026-08-08 15:56:06,105 [INFO]   table rows: 6
+2026-08-08 15:56:08,238 [INFO] Browser stopped.
+2026-08-08 15:56:08,238 [INFO] Downloading 139 images...
+2026-08-08 15:56:08,658 [INFO] Saved -> data\metrics.csv  (102 rows)
+2026-08-08 15:56:08,659 [INFO] Saved -> data\articles.csv  (33 rows)
+2026-08-08 15:56:08,661 [INFO] Saved -> data\images.csv  (139 rows)
+2026-08-08 15:56:08,661 [INFO] Saved -> data\raw_tables.csv  (15 rows)
+2026-08-08 15:56:08,665 [INFO] Saved -> data\combined.json
+2026-08-08 15:56:08,665 [INFO] ============================================================
+2026-08-08 15:56:08,665 [INFO] DONE  metrics=102  articles=33  images=139  table_rows=15
+2026-08-08 15:56:08,665 [INFO] ============================================================

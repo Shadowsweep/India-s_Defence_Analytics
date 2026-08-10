@@ -1,0 +1,44 @@
+2026-08-08 16:08:32,625 [INFO] ============================================================
+2026-08-08 16:08:32,625 [INFO] Asset Card Detailed Scraper - START
+2026-08-08 16:08:32,625 [INFO] ============================================================
+2026-08-08 16:08:33,029 [INFO] Fetching: Air Power -> https://www.warpowerindia.com/airpower.php
+2026-08-08 16:08:43,287 [INFO]   [Air Power] 59 cards found
+2026-08-08 16:08:43,332 [INFO]   -> 59 assets extracted from Air Power
+2026-08-08 16:08:45,333 [INFO] Fetching: Land Power -> https://www.warpowerindia.com/landpower.php
+2026-08-08 16:08:56,252 [INFO]   [Land Power] 28 cards found
+2026-08-08 16:08:56,274 [INFO]   -> 28 assets extracted from Land Power
+2026-08-08 16:08:58,276 [INFO] Fetching: Naval Power -> https://www.warpowerindia.com/navalpower.php
+2026-08-08 16:09:07,834 [INFO]   [Naval Power] 23 cards found
+2026-08-08 16:09:07,852 [INFO]   -> 23 assets extracted from Naval Power
+2026-08-08 16:09:09,853 [INFO] Fetching: Drone Force -> https://www.warpowerindia.com/droneforce.php
+2026-08-08 16:09:19,507 [INFO]   [Drone Force] 5 cards found
+2026-08-08 16:09:19,511 [INFO]   -> 5 assets extracted from Drone Force
+2026-08-08 16:09:21,512 [INFO] Fetching: Manpower -> https://www.warpowerindia.com/manpower.php
+2026-08-08 16:09:30,041 [INFO]   [Manpower] 0 cards found
+2026-08-08 16:09:30,041 [INFO]   -> 0 assets extracted from Manpower
+2026-08-08 16:09:32,140 [INFO] ============================================================
+2026-08-08 16:09:32,140 [INFO] DONE  ->  115 total asset records
+2026-08-08 16:09:32,140 [INFO] Saved ->  data\assets_detailed.csv
+2026-08-08 16:09:32,142 [INFO] ============================================================
+2026-08-08 16:09:32,142 [INFO]   Air Power       : 59 assets
+2026-08-08 16:09:32,142 [INFO]   Drone Force     : 5 assets
+2026-08-08 16:09:32,142 [INFO]   Land Power      : 28 assets
+2026-08-08 16:09:32,142 [INFO]   Naval Power     : 23 assets
+2026-08-08 16:09:32,142 [INFO] 
+Origin country breakdown:
+2026-08-08 16:09:32,142 [INFO]   India                : 46
+2026-08-08 16:09:32,142 [INFO]   Soviet Union         : 17
+2026-08-08 16:09:32,142 [INFO]   United States        : 14
+2026-08-08 16:09:32,142 [INFO]   France               : 6
+2026-08-08 16:09:32,142 [INFO]   United Kingdom       : 6
+2026-08-08 16:09:32,142 [INFO]   Blank                : 6
+2026-08-08 16:09:32,142 [INFO]   Russia               : 5
+2026-08-08 16:09:32,142 [INFO]   Israel               : 4
+2026-08-08 16:09:32,142 [INFO]   Germany              : 3
+2026-08-08 16:09:32,142 [INFO]   Brazil               : 2
+2026-08-08 16:09:32,142 [INFO]   Canada               : 1
+2026-08-08 16:09:32,142 [INFO]   Switzerland          : 1
+2026-08-08 16:09:32,142 [INFO]   Slovenia             : 1
+2026-08-08 16:09:32,142 [INFO]   South Africa         : 1
+2026-08-08 16:09:32,142 [INFO]   South Korea          : 1
+2026-08-08 16:09:32,142 [INFO]   Sweden               : 1

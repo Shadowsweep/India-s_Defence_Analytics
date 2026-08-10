@@ -1,0 +1,50 @@
+﻿{
+  "name": "Indian Military Tactical",
+  "dataColors": [
+    "#4B5320",
+    "#002147",
+    "#4682B4",
+    "#FF9933",
+    "#D4AF37",
+    "#E52020",
+    "#757575",
+    "#3F8500"
+  ],
+  "background": "#0D110D",
+  "foreground": "#FFFFFF",
+  "tableAccent": "#FF9933",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#161C16" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#2D382D" } },
+            "radius": 2
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#0D110D" } },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

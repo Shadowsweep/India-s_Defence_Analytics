@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Defence Intelligence Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<script src="data.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#76b900;--green-dark:#5a8d00;--green-pale:#bff230;
+  --black:#000;--canvas:#fff;--soft:#f7f7f7;--elevated:#1a1a1a;
+  --ink:#1a1a1a;--mute:#757575;--ash:#a7a7a7;--hairline:#cccccc;
+  --on-dark:#fff;--on-dark-mute:rgba(255,255,255,.7);
+  --radius:2px;--section:64px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',Arial,sans-serif;background:var(--canvas);color:var(--ink);font-size:16px;line-height:1.5}
+.nav{position:sticky;top:0;z-index:100;background:var(--black);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;border-bottom:1px solid #222}
+.nav-logo{display:flex;align-items:center;gap:12px;color:var(--on-dark);font-weight:700;font-size:18px}
+.nav-logo .accent{color:var(--green)}
+.nav-links{display:flex}
+.nav-links a{color:var(--on-dark-mute);text-decoration:none;font-size:14px;font-weight:700;padding:0 16px;height:64px;display:flex;align-items:center;border-bottom:3px solid transparent;transition:all .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--on-dark);border-bottom-color:var(--green)}
+.nav-badge{background:var(--green);color:#000;font-size:12px;font-weight:700;padding:6px 16px;border-radius:2px}
+.hero{background:var(--black);background-image:linear-gradient(to right,rgba(0,0,0,.93) 52%,rgba(0,0,0,.45)),url('hero_bg.jpg');background-size:cover;background-position:center;padding:80px 48px;min-height:420px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;width:12px;height:12px;background:var(--green)}
+.hero-content{max-width:640px;z-index:1}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:16px}
+.hero-title{font-size:48px;font-weight:700;line-height:1.2;color:var(--on-dark);margin-bottom:16px}
+.hero-title .accent{color:var(--green)}
+.hero-sub{font-size:18px;color:var(--on-dark-mute);margin-bottom:32px;line-height:1.6}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{background:var(--green);color:#000;font-size:16px;font-weight:700;padding:11px 24px;border:none;border-radius:2px;cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s}
+.btn-primary:hover{background:var(--green-dark)}
+.btn-outline{background:transparent;color:var(--on-dark);font-size:16px;font-weight:700;padding:10px 24px;border:1px solid var(--on-dark);border-radius:2px;cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s}
+.btn-outline:hover{border-color:var(--green);color:var(--green)}
+.kpi-strip{background:var(--black);padding:0 48px 48px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--elevated)}
+.kpi-card{background:var(--elevated);padding:28px 24px;position:relative;border-bottom:3px solid var(--green)}
+.kpi-card::before{content:'';position:absolute;bottom:-3px;left:0;width:12px;height:3px;background:var(--green-pale)}
+.kpi-label{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--ash);margin-bottom:8px}
+.kpi-value{font-size:36px;font-weight:700;color:var(--green);line-height:1}
+.kpi-sub{font-size:13px;color:var(--on-dark-mute);margin-top:6px}
+.section{padding:var(--section) 48px;background:var(--canvas)}
+.section-dark{background:var(--black);padding:var(--section) 48px}
+.section-soft{background:var(--soft);padding:var(--section) 48px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+.sec-title{font-size:36px;font-weight:700;color:var(--ink);margin-bottom:8px;line-height:1.2}
+.sec-title-dark{font-size:36px;font-weight:700;color:var(--on-dark);margin-bottom:8px;line-height:1.2}
+.sec-sub{font-size:16px;color:var(--mute);margin-bottom:40px;max-width:640px}
+.sec-sub-dark{font-size:16px;color:var(--on-dark-mute);margin-bottom:40px;max-width:640px}
+.mp-pct-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hairline);border-radius:2px;overflow:hidden;margin-bottom:40px}
+.pct-item{background:var(--elevated);padding:24px;text-align:center}
+.pct-label{font-size:12px;color:var(--on-dark-mute);margin-bottom:8px;letter-spacing:.5px}
+.pct-value{font-size:32px;font-weight:700;color:var(--green)}
+.mp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:32px}
+.mp-card{background:var(--canvas);border:1px solid var(--hairline);border-radius:2px;padding:24px;position:relative;overflow:hidden}
+.mp-card::before{content:'';position:absolute;top:0;left:0;width:12px;height:12px;background:var(--green)}
+.mp-icon{font-size:24px;margin-bottom:12px}
+.mp-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mute);margin-bottom:6px}
+.mp-value{font-size:20px;font-weight:700;color:var(--ink);line-height:1;margin-bottom:4px}
+.mp-pct{font-size:12px;color:var(--mute)}
+.branch-row{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.branch-label{font-size:13px;font-weight:700;width:150px;color:var(--on-dark)}
+.branch-bar-bg{flex:1;background:#111;border-radius:1px;height:26px;overflow:hidden}
+.branch-bar-fill{height:100%;border-radius:1px;display:flex;align-items:center;padding-left:10px;transition:width 1s ease}
+.branch-val{font-size:12px;font-weight:700;color:#000;white-space:nowrap}
+.branch-pct{font-size:12px;color:var(--ash);min-width:44px;text-align:right}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.chart-card{background:var(--canvas);border:1px solid var(--hairline);border-radius:2px;padding:24px;position:relative}
+.chart-card::before{content:'';position:absolute;top:0;right:0;width:12px;height:12px;background:var(--green)}
+.chart-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mute);margin-bottom:20px}
+canvas{display:block;width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mute)}
+.leg-dot{width:10px;height:10px;border-radius:1px;flex-shrink:0}
+.filter-bar{background:var(--soft);padding:14px 48px;border-bottom:1px solid var(--hairline);display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:64px;z-index:90}
+.filter-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mute)}
+.pill{background:transparent;color:var(--ink);font-size:12px;font-weight:700;padding:5px 12px;border-radius:2px;border:1px solid var(--hairline);cursor:pointer;transition:all .15s;white-space:nowrap}
+.pill.active{background:var(--green);color:#000;border-color:var(--green)}
+.pill:hover:not(.active){background:var(--ink);color:var(--on-dark);border-color:var(--ink)}
+.fdivider{width:1px;height:22px;background:var(--hairline)}
+input#search{background:var(--canvas);color:var(--ink);font-size:13px;padding:6px 11px;border:1px solid var(--hairline);border-radius:2px;width:190px;outline:none;font-family:inherit}
+input#search:focus{border-color:var(--green)}
+.gallery-wrap{padding:20px 48px;background:var(--canvas)}
+.gallery-count{font-size:13px;color:var(--mute);margin-bottom:14px}
+.gallery-count b{color:var(--ink)}
+.asset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1px;background:var(--hairline)}
+.asset-card{background:var(--canvas);display:flex;flex-direction:column;position:relative;transition:box-shadow .15s}
+.asset-card:hover{box-shadow:0 0 0 2px var(--green);z-index:2}
+.asset-header{background:var(--black);padding:8px 12px;display:flex;align-items:center;justify-content:space-between}
+.asset-branch{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--on-dark)}
+.asset-domain{font-size:9px;color:var(--ash)}
+.asset-body{display:flex;flex:1}
+.asset-img-wrap{width:118px;min-height:105px;background:#111;flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.asset-img-wrap img{width:100%;height:100%;object-fit:cover;filter:brightness(.88)}
+.asset-no-img{font-size:26px;color:#333}
+.asset-info{flex:1;padding:11px 11px 11px 13px;position:relative;min-width:0}
+.asset-flag{position:absolute;top:7px;right:7px;width:24px;height:16px;object-fit:cover;border:1px solid var(--hairline);border-radius:1px}
+.asset-units{font-size:25px;font-weight:700;color:var(--ink);line-height:1}
+.asset-units span{font-size:11px;font-weight:400;color:var(--mute)}
+.asset-model-short{font-size:14px;font-weight:700;color:var(--green);margin:4px 0 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.asset-model-full{font-size:10px;color:var(--mute);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.asset-role{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--ash);margin-bottom:5px}
+.asset-desc{font-size:11px;color:var(--mute);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.asset-footer{border-top:1px solid var(--soft);padding:6px 11px;display:flex;align-items:center;justify-content:space-between}
+.badge{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;padding:3px 6px;border-radius:1px}
+.badge-modern{background:#e8f5d0;color:#3a6600}
+.badge-aging{background:#fff3e0;color:#7a3e00}
+.badge-critical{background:#fde8e8;color:#8b0000}
+.badge-indigenous{background:#e6f0ff;color:#003380}
+.origin-text{font-size:9px;color:var(--mute)}
+.ob-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.ob-flag{width:28px;height:18px;object-fit:cover;border:1px solid var(--hairline);flex-shrink:0;border-radius:1px}
+.ob-label{font-size:13px;font-weight:700;width:135px;color:var(--on-dark);flex-shrink:0}
+.ob-bar-bg{flex:1;background:#111;height:22px;border-radius:1px;overflow:hidden}
+.ob-bar-fill{height:100%;background:var(--green);display:flex;align-items:center;padding:0 8px;transition:width 1.2s ease;min-width:0}
+.ob-val{font-size:11px;font-weight:700;color:#000;white-space:nowrap}
+.ob-count{font-size:11px;color:var(--ash);min-width:52px;text-align:right;flex-shrink:0}
+.rm-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rm-card{background:var(--canvas);border:1px solid var(--hairline);border-radius:2px;padding:20px;position:relative}
+.rm-card::before{content:'';position:absolute;top:0;left:0;width:12px;height:12px;background:var(--green)}
+.rm-domain{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mute);margin-bottom:12px}
+.rm-bar-wrap{background:var(--soft);height:20px;border-radius:1px;overflow:hidden;display:flex;margin-bottom:10px}
+.rm-seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;transition:width .8s}
+.seg-modern{background:#76b900;color:#000}
+.seg-aging{background:#df6500;color:#fff}
+.seg-critical{background:#e52020;color:#fff}
+.seg-indig{background:#0046a4;color:#fff}
+.rm-stats{display:flex;flex-wrap:wrap;gap:10px}
+.rm-stat{font-size:11px;color:var(--mute);display:flex;align-items:center;gap:5px}
+.rm-dot{width:8px;height:8px;border-radius:1px;flex-shrink:0}
+.note-box{margin-top:32px;padding:20px 24px;background:var(--elevated);border-left:4px solid var(--green);border-radius:2px}
+.note-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--green);margin-bottom:8px}
+.note-text{font-size:13px;color:var(--on-dark-mute);line-height:1.6}
+.footer{background:var(--black);padding:48px;border-top:1px solid #222}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:32px}
+.footer-about{color:var(--on-dark-mute);font-size:13px;line-height:1.6}
+.footer-about strong{color:var(--on-dark);display:block;margin-bottom:8px;font-size:15px}
+.footer-col h4{color:var(--on-dark);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px}
+.footer-col a{display:block;color:var(--on-dark-mute);font-size:12px;text-decoration:none;margin-bottom:6px;cursor:pointer}
+.footer-col a:hover{color:var(--green)}
+.footer-bottom{border-top:1px solid #222;padding-top:20px;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:10px;color:var(--mute);text-transform:uppercase;letter-spacing:.5px}
+.footer-src{font-size:10px;color:var(--mute)}
+.footer-src a{color:var(--green);text-decoration:none}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><polygon points="11,1 21,6 21,16 11,21 1,16 1,6" fill="#76b900"/><polygon points="11,5 17,8.5 17,15 11,18.5 5,15 5,8.5" fill="#000"/></svg>
+    <span>INDIA&nbsp;<span class="accent">DEFENCE</span>&nbsp;INTELLIGENCE</span>
+  </div>
+  <div class="nav-links">
+    <a href="#overview" class="active">Overview</a>
+    <a href="#manpower">Manpower</a>
+    <a href="#equipment">Equipment</a>
+    <a href="#origins">Origins</a>
+    <a href="#readiness">Readiness</a>
+  </div>
+  <div class="nav-badge">LIVE DATA 2026</div>
+</nav>
+
+<section class="hero" id="overview">
+  <div class="hero-content">
+    <div class="hero-eyebrow">August 2026 &middot; Public Defence Intelligence</div>
+    <h1 class="hero-title">India <span class="accent">Defence</span><br>Dashboard</h1>
+    <p class="hero-sub">115 tracked platforms &middot; 47,401 total units &middot; complete manpower data. Structured from public sources for strategic analysis and PowerBI reporting.</p>
+    <div class="hero-ctas">
+      <a href="#equipment" class="btn-primary">Browse Equipment &rarr;</a>
+      <a href="#manpower" class="btn-outline">Manpower Data</a>
+    </div>
+  </div>
+</section>
+
+<div class="kpi-strip" id="kpi-strip">
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-label">TOTAL FLEET UNITS IN INVENTORY</div><div class="kpi-value" id="kv-units">47.401K</div><div class="kpi-sub">All active platforms combined</div></div>
+    <div class="kpi-card"><div class="kpi-label">EQUIPMENT TYPES TRACKED</div><div class="kpi-value" id="kv-types">115</div><div class="kpi-sub">Air &middot; Land &middot; Naval &middot; Drone</div></div>
+    <div class="kpi-card"><div class="kpi-label">ACTIVE TROOPS</div><div class="kpi-value" id="kv-active">1.45M</div><div class="kpi-sub">0.1% of 1.39B population</div></div>
+    <div class="kpi-card"><div class="kpi-label">ATMANIRBHAR INITIATIVE</div><div class="kpi-value" id="kv-modern">0.40</div><div class="kpi-sub">Indigenous share of tracked platforms</div></div>
+  </div>
+</div>
+
+<section class="section-dark" id="manpower">
+  <div style="max-width:1280px;margin:0 auto">
+    <div class="eyebrow">By the Numbers</div>
+    <h2 class="sec-title-dark">India Manpower Command</h2>
+    <p class="sec-sub-dark">The four key categories of manpower strength against India's total population of 1.39 billion.</p>
+    <div class="mp-pct-strip">
+      <div class="pct-item"><div class="pct-label">Theoretical Availability</div><div class="pct-value" id="pct-theor">47.0%</div></div>
+      <div class="pct-item"><div class="pct-label">Personnel Under Arms</div><div class="pct-value" id="pct-arms">0.4%</div></div>
+      <div class="pct-item"><div class="pct-label">Active Army</div><div class="pct-value" id="pct-act">0.2%</div></div>
+      <div class="pct-item"><div class="pct-label">On-Call Paramilitary</div><div class="pct-value" id="pct-para">0.2%</div></div>
+    </div>
+    <div class="mp-grid">
+      <div class="mp-card"><div class="mp-icon">&#x1F465;</div><div class="mp-label">Total Population</div><div class="mp-value" id="mp-pop">1,389,637,446</div><div class="mp-pct">(100% baseline)</div></div>
+      <div class="mp-card"><div class="mp-icon">&#x2694;&#xFE0F;</div><div class="mp-label">Available Manpower</div><div class="mp-value" id="mp-avail">653,129,600</div><div class="mp-pct">(47.0% of population)</div></div>
+      <div class="mp-card"><div class="mp-icon">&#x1F396;&#xFE0F;</div><div class="mp-label">Total Military (est.)</div><div class="mp-value" id="mp-mil">5,132,000</div><div class="mp-pct">(0.4% of population)</div></div>
+      <div class="mp-card"><div class="mp-icon">&#x1FAA6;</div><div class="mp-label">Active Personnel</div><div class="mp-value" id="mp-act2">1,450,000</div><div class="mp-pct">(0.1% of population)</div></div>
+      <div class="mp-card"><div class="mp-icon">&#x1F6E1;&#xFE0F;</div><div class="mp-label">Reserve Personnel</div><div class="mp-value" id="mp-res">1,155,000</div><div class="mp-pct">(0.1% of population)</div></div>
+    </div>
+    <div class="eyebrow" style="margin-bottom:18px">Branch Breakdown</div>
+    <div id="branch-bars"></div>
+  </div>
+</section>
+
+<section class="section-soft" id="analytics">
+  <div style="max-width:1280px;margin:0 auto">
+    <div class="eyebrow">Fleet Analytics</div>
+    <h2 class="sec-title">Equipment Intelligence</h2>
+    <p class="sec-sub">Breakdown of 115 tracked platforms across domains, assessment status, and roles.</p>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-title">Assessment Status</div>
+        <canvas id="chart-assess" height="200"></canvas>
+        <div class="legend" id="leg-assess"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Equipment by Domain</div>
+        <canvas id="chart-domain" height="200"></canvas>
+        <div class="legend" id="leg-domain"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Top Roles by Platform Count</div>
+        <canvas id="chart-role" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="equipment" style="padding-bottom:0">
+  <div style="max-width:1280px;margin:0 auto">
+    <div class="eyebrow">Equipment Registry</div>
+    <h2 class="sec-title">115 Tracked Platforms</h2>
+    <p class="sec-sub">Filter by domain, assessment status, or search by model name, role, or country of origin.</p>
+  </div>
+</section>
+
+<div class="filter-bar">
+  <span class="filter-label">Domain</span>
+  <button class="pill active" data-f="domain" data-v="all">All</button>
+  <button class="pill" data-f="domain" data-v="Air Power">&#x2708; Air</button>
+  <button class="pill" data-f="domain" data-v="Land Power">&#x1F6E1; Land</button>
+  <button class="pill" data-f="domain" data-v="Naval Power">&#x2693; Naval</button>
+  <button class="pill" data-f="domain" data-v="Drone Force">&#x1F681; Drone</button>
+  <div class="fdivider"></div>
+  <span class="filter-label">Status</span>
+  <button class="pill" data-f="assess" data-v="all">All</button>
+  <button class="pill" data-f="assess" data-v="Modern Solution">&#x1F7E2; Modern</button>
+  <button class="pill" data-f="assess" data-v="Aging / Requires Attention">&#x1F7E1; Aging</button>
+  <button class="pill" data-f="assess" data-v="Critical / Outdated">&#x1F534; Critical</button>
+  <button class="pill" data-f="assess" data-v="Indigenous / Homegrown">&#x1F535; Indigenous</button>
+  <div class="fdivider"></div>
+  <input type="text" id="search" placeholder="Search model, role, country...">
+</div>
+
+<div class="gallery-wrap">
+  <div class="gallery-count">Showing <b id="gallery-n">115</b> platforms</div>
+  <div class="asset-grid" id="asset-grid"></div>
+</div>
+
+<section class="section-dark" id="origins">
+  <div style="max-width:1280px;margin:0 auto">
+    <div class="eyebrow">Geopolitical Supply Chain</div>
+    <h2 class="sec-title-dark">Country of Origin Analysis</h2>
+    <p class="sec-sub-dark">India's equipment origin map reveals strategic dependencies, supply chain vulnerabilities, and the progress of the Atmanirbhar Bharat self-reliance policy.</p>
+    <div id="ob-bars"></div>
+    <div class="note-box">
+      <div class="note-title">Strategic Insight</div>
+      <p class="note-text">Soviet-Union-era legacy platforms (17 types) represent a geopolitical supply chain risk. USA-origin platforms (14 types) signal the deepening post-2016 LEMOA defence partnership. The India-origin 40% baseline is the Atmanirbhar Bharat progress metric to track across quarterly data refreshes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-soft" id="readiness">
+  <div style="max-width:1280px;margin:0 auto">
+    <div class="eyebrow">Force Readiness Assessment</div>
+    <h2 class="sec-title">Domain Readiness Matrix</h2>
+    <p class="sec-sub">Modern / Aging / Critical / Indigenous split by domain. High aging percentage signals urgent procurement or upgrade need.</p>
+    <div class="rm-grid" id="rm-grid"></div>
+    <div class="legend" style="margin-top:20px">
+      <div class="leg-item"><div class="leg-dot" style="background:#76b900"></div>Modern Solution</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#df6500"></div>Aging / Requires Attention</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#e52020"></div>Critical / Outdated</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#0046a4"></div>Indigenous / Homegrown</div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div style="max-width:1280px;margin:0 auto">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <strong>India Defence Intelligence Dashboard</strong>
+        Public defence data structured for analytical reporting and strategic intelligence. Scraped from warpowerindia.com using Playwright + BeautifulSoup. Built with the NVIDIA EMEA design system.
+        <br><br><span style="color:#76b900;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase">Research &amp; educational use only</span>
+      </div>
+      <div class="footer-col">
+        <h4>Domains</h4>
+        <a onclick="setDomain('Air Power')">&#x2708; Air Power</a>
+        <a onclick="setDomain('Land Power')">&#x1F6E1; Land Power</a>
+        <a onclick="setDomain('Naval Power')">&#x2693; Naval Power</a>
+        <a onclick="setDomain('Drone Force')">&#x1F681; Drone Force</a>
+      </div>
+      <div class="footer-col">
+        <h4>Sections</h4>
+        <a href="#analytics">Fleet Analytics</a>
+        <a href="#origins">Origin Map</a>
+        <a href="#readiness">Readiness Matrix</a>
+        <a href="#manpower">Manpower Data</a>
+      </div>
+      <div class="footer-col">
+        <h4>Data Files</h4>
+        <a href="data.js">data.js (JSON)</a>
+        <a href="../data/assets_detailed.csv">assets_detailed.csv</a>
+        <a href="../data/manpower.csv">manpower.csv</a>
+        <a href="https://www.warpowerindia.com" target="_blank">Source &rarr;</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; 2026 India Defence Intelligence &middot; Data: warpowerindia.com</div>
+      <div class="footer-src">Playwright + Python pipeline &middot; <a href="https://www.warpowerindia.com" target="_blank">warpowerindia.com &rarr;</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const D = DEFENCE_DATA;
+const COLORS=["#76b900","#df6500","#e52020","#0046a4","#952fc6","#bff230","#5a8d00","#ef9100","#a7a7a7","#cccccc"];
+
+// KPIs
+document.getElementById("kv-types").textContent=D.meta.total_records;
+document.getElementById("kv-units").textContent=(parseInt(D.meta.total_units)/1000).toFixed(3)+"K";
+const activeN=parseInt(D.manpower.active_personnel)||1450000;
+document.getElementById("kv-active").textContent=(activeN/1e6).toFixed(2)+"M";
+const indigN=D.assets.filter(a=>a.origin_country==="India").length;
+document.getElementById("kv-modern").textContent=(indigN/D.meta.total_records).toFixed(2);
+
+// Manpower
+function fmtN(v){const n=parseInt(String(v||"").replace(/[^\d]/g,""));return isNaN(n)?v:n.toLocaleString("en-IN");}
+[["mp-pop","total_population"],["mp-avail","available_manpower"],["mp-mil","total_military"],
+ ["mp-act2","active_personnel"],["mp-res","reserve_personnel"]].forEach(([id,key])=>{
+  const el=document.getElementById(id);if(el)el.textContent=fmtN(D.manpower[key]||"");
+});
+document.getElementById("pct-theor").textContent=D.manpower.theoretical_pct||"47.0%";
+document.getElementById("pct-arms").textContent=D.manpower.under_arms_pct||"0.4%";
+document.getElementById("pct-act").textContent=D.manpower.active_army_pct||"0.2%";
+document.getElementById("pct-para").textContent=D.manpower.paramilitary_pct||"0.2%";
+
+const totalMil=parseInt(D.manpower.total_military)||5132000;
+const branches=[
+  {n:"Army",        v:parseInt(D.manpower.army_personnel)||2197117,     c:"#76b900"},
+  {n:"Paramilitary",v:parseInt(D.manpower.active_paramilitary)||2527000,c:"#df6500"},
+  {n:"Air Force",   v:parseInt(D.manpower.air_force_personnel)||310575, c:"#0046a4"},
+  {n:"Navy",        v:parseInt(D.manpower.navy_personnel)||142252,       c:"#952fc6"},
+];
+const maxB=Math.max(...branches.map(b=>b.v));
+const bb=document.getElementById("branch-bars");
+branches.forEach(b=>{
+  const p=(b.v/maxB*100).toFixed(1);
+  bb.innerHTML+=`<div class="branch-row">
+    <div class="branch-label">${b.n}</div>
+    <div class="branch-bar-bg"><div class="branch-bar-fill" style="width:${p}%;background:${b.c}">
+      <span class="branch-val">${b.v.toLocaleString("en-IN")}</span></div></div>
+    <div class="branch-pct">${(b.v/totalMil*100).toFixed(1)}%</div>
+  </div>`;
+});
+
+// Charts
+function donut(cid,data,lid){
+  const c=document.getElementById(cid);if(!c)return;
+  const ctx=c.getContext("2d");
+  c.width=c.parentElement.clientWidth-48||240;c.height=200;
+  const W=c.width,H=c.height,cx=W/2,cy=H/2,r=Math.min(W,H)/2-8;
+  const entries=Object.entries(data);
+  const total=entries.reduce((s,[,v])=>s+v,0);
+  let start=-Math.PI/2;
+  entries.forEach(([,v],i)=>{
+    const a=(v/total)*2*Math.PI;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,start+a);
+    ctx.closePath();ctx.fillStyle=COLORS[i%COLORS.length];ctx.fill();
+    start+=a;
+  });
+  ctx.beginPath();ctx.arc(cx,cy,r*.52,0,2*Math.PI);ctx.fillStyle="#f7f7f7";ctx.fill();
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillStyle="#000";ctx.font="bold 18px Inter";ctx.fillText(total,cx,cy-6);
+  ctx.font="10px Inter";ctx.fillStyle="#757575";ctx.fillText("total",cx,cy+8);
+  if(lid){const leg=document.getElementById(lid);entries.forEach(([k,v],i)=>{
+    leg.innerHTML+=`<div class="leg-item"><div class="leg-dot" style="background:${COLORS[i%COLORS.length]}"></div>${k}: ${v}</div>`;
+  });}
+}
+
+function hbars(cid,data){
+  const c=document.getElementById(cid);if(!c)return;
+  const ctx=c.getContext("2d");
+  c.width=c.parentElement.clientWidth-48||240;c.height=200;
+  const entries=Object.entries(data).slice(0,10);
+  const maxV=Math.max(...entries.map(([,v])=>v));
+  const W=c.width,H=c.height,bH=Math.floor((H-10)/entries.length)-2;
+  entries.forEach(([k,v],i)=>{
+    const y=5+i*(bH+2),bW=Math.max(2,(v/maxV)*(W-115));
+    ctx.fillStyle="#76b900";ctx.fillRect(108,y,bW,bH);
+    ctx.fillStyle="#1a1a1a";ctx.font="10px Inter";ctx.textAlign="right";
+    ctx.fillText(k.length>17?k.slice(0,16)+"…":k,104,y+bH/2+3);
+    ctx.fillStyle="#757575";ctx.textAlign="left";
+    ctx.fillText(v,112+bW,y+bH/2+3);
+  });
+}
+
+setTimeout(()=>{
+  donut("chart-assess",D.summary.by_assessment,"leg-assess");
+  donut("chart-domain",D.summary.by_domain,"leg-domain");
+  hbars("chart-role",D.summary.by_role);
+},80);
+
+// Gallery
+let filters={domain:"all",assess:"all"};
+let query="";
+
+function badgeCls(s){
+  if(!s)return"badge";
+  if(s.includes("Modern"))return"badge badge-modern";
+  if(s.includes("Aging"))return"badge badge-aging";
+  if(s.includes("Critical"))return"badge badge-critical";
+  return"badge badge-indigenous";
+}
+function badgeLbl(s){
+  if(!s)return"Unknown";
+  if(s.includes("Modern"))return"Modern";
+  if(s.includes("Aging"))return"Aging";
+  if(s.includes("Critical"))return"Critical";
+  return"Indigenous";
+}
+
+function renderGallery(){
+  const q=query.toLowerCase();
+  const filtered=D.assets.filter(a=>{
+    if(filters.domain!=="all"&&a.page!==filters.domain)return false;
+    if(filters.assess!=="all"&&a.assessment_status!==filters.assess)return false;
+    if(q&&![a.model_name_short,a.model_name_full,a.role,a.origin_country,a.service_branch].join(" ").toLowerCase().includes(q))return false;
+    return true;
+  });
+  document.getElementById("gallery-n").textContent=filtered.length;
+  document.getElementById("asset-grid").innerHTML=filtered.map(a=>{
+    const img=a.asset_image_url?`<img src="${a.asset_image_url}" alt="${a.model_name_short}" loading="lazy" onerror="this.parentNode.innerHTML='<span class=asset-no-img>&#9632;</span>'">`:`<span class="asset-no-img">&#9632;</span>`;
+    const flag=a.origin_flag_url?`<img class="asset-flag" src="${a.origin_flag_url}" alt="${a.origin_country}" loading="lazy" onerror="this.style.display='none'">`:("");
+    return`<div class="asset-card">
+      <div class="asset-header"><span class="asset-branch">${a.service_branch||a.page}</span><span class="asset-domain">${a.page}</span></div>
+      <div class="asset-body">
+        <div class="asset-img-wrap">${img}</div>
+        <div class="asset-info">${flag}
+          <div class="asset-units">${a.units||"?"}<span> units</span></div>
+          <div class="asset-model-short" title="${a.model_name_short}">${a.model_name_short}</div>
+          <div class="asset-model-full" title="${a.model_name_full}">${a.model_name_full}</div>
+          <div class="asset-role">Role: ${a.role}</div>
+          <div class="asset-desc">${a.description}</div>
+        </div>
+      </div>
+      <div class="asset-footer">
+        <span class="${badgeCls(a.assessment_status)}">${badgeLbl(a.assessment_status)}</span>
+        <span class="origin-text">${a.origin_country||"Unknown"}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+renderGallery();
+
+document.querySelectorAll(".pill[data-f]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const f=btn.dataset.f,v=btn.dataset.v;
+    filters[f]=v;
+    document.querySelectorAll(`.pill[data-f="${f}"]`).forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    renderGallery();
+    document.getElementById("equipment").scrollIntoView({behavior:"smooth"});
+  });
+});
+document.getElementById("search").addEventListener("input",e=>{query=e.target.value;renderGallery();});
+function setDomain(d){
+  filters.domain=d;
+  document.querySelectorAll('.pill[data-f="domain"]').forEach(b=>{b.classList.toggle("active",b.dataset.v===d)});
+  renderGallery();
+  document.getElementById("equipment").scrollIntoView({behavior:"smooth"});
+}
+
+// Origin bars
+const slugMap={"Soviet Union":"soviet-union","United States":"united-states","United Kingdom":"united-kingdom","South Korea":"south-korea","South Africa":"south-africa"};
+const ob=document.getElementById("ob-bars");
+const countries=Object.entries(D.summary.by_country).sort((a,b)=>b[1]-a[1]).slice(0,12);
+const maxC=countries[0]?.[1]||1;
+countries.forEach(([country,count])=>{
+  const slug=slugMap[country]||(country.toLowerCase().replace(/ /g,"-"));
+  const pct=(count/D.meta.total_records*100).toFixed(1);
+  const bW=(count/maxC*100).toFixed(1);
+  ob.innerHTML+=`<div class="ob-row">
+    <img class="ob-flag" src="https://www.warpowerindia.com/imgs/flags/${slug}.jpg" alt="${country}" onerror="this.style.visibility='hidden'">
+    <div class="ob-label">${country}</div>
+    <div class="ob-bar-bg"><div class="ob-bar-fill" style="width:${bW}%"><span class="ob-val">${count} (${pct}%)</span></div></div>
+    <div class="ob-count">${count} / ${D.meta.total_records}</div>
+  </div>`;
+});
+
+// Readiness matrix
+const rmGrid=document.getElementById("rm-grid");
+Object.keys(D.summary.by_domain).forEach(domain=>{
+  const assets=D.assets.filter(a=>a.page===domain);
+  const total=assets.length;
+  const cnt={"Modern Solution":0,"Aging / Requires Attention":0,"Critical / Outdated":0,"Indigenous / Homegrown":0};
+  assets.forEach(a=>{if(cnt[a.assessment_status]!==undefined)cnt[a.assessment_status]++;});
+  const segs=[
+    {k:"Modern Solution",           cls:"seg-modern",  c:"#76b900"},
+    {k:"Aging / Requires Attention",cls:"seg-aging",   c:"#df6500"},
+    {k:"Critical / Outdated",       cls:"seg-critical",c:"#e52020"},
+    {k:"Indigenous / Homegrown",    cls:"seg-indig",   c:"#0046a4"},
+  ].filter(s=>cnt[s.k]>0);
+  const bars=segs.map(s=>{const p=(cnt[s.k]/total*100).toFixed(0);return`<div class="rm-seg ${s.cls}" style="width:${p}%" title="${s.k}">${p>9?p+"%":""}</div>`;}).join("");
+  const stats=segs.map(s=>`<div class="rm-stat"><div class="rm-dot" style="background:${s.c}"></div>${s.k.split(" / ")[0]}: <b>${cnt[s.k]}</b> (${(cnt[s.k]/total*100).toFixed(0)}%)</div>`).join("");
+  rmGrid.innerHTML+=`<div class="rm-card"><div class="rm-domain">${domain} &mdash; ${total} platforms</div><div class="rm-bar-wrap">${bars}</div><div class="rm-stats">${stats}</div></div>`;
+});
+
+// Active nav on scroll
+window.addEventListener("scroll",()=>{
+  const y=window.scrollY+80;
+  document.querySelectorAll(".nav-links a").forEach(a=>{
+    const t=document.querySelector(a.getAttribute("href"));
+    if(t&&t.offsetTop<=y&&t.offsetTop+t.offsetHeight>y)a.classList.add("active");
+    else a.classList.remove("active");
+  });
+},{passive:true});
+</script>
+</body>
+</html>

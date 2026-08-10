@@ -1,0 +1,106 @@
+{
+  "name": "NVIDIA Tactical Command",
+  "dataColors": [
+    "#76B900",
+    "#FF9933",
+    "#D11A2A",
+    "#0046A4",
+    "#4682B4",
+    "#D4AF37",
+    "#1F2937",
+    "#8E8E8E"
+  ],
+  "background": "#080808",
+  "foreground": "#FFFFFF",
+  "tableAccent": "#76B900",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#141414" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#222222" } },
+            "radius": 2
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontFamily": "Segoe UI",
+            "fontSize": 10,
+            "fontColor": { "solid": { "color": "#76B900" } },
+            "bold": true,
+            "alignment": "Left"
+          }
+        ],
+        "labels": [
+          {
+            "show": true,
+            "fontFamily": "Segoe UI",
+            "fontSize": 9,
+            "color": { "solid": { "color": "#8E8E8E" } }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#080808" } },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "grid": [
+          {
+            "gridBorderPosition": "Horizontal",
+            "gridBorderColor": { "solid": { "color": "#222222" } },
+            "gridBorderWidth": 1,
+            "outlineColor": { "solid": { "color": "#222222" } },
+            "outlineWeight": 1
+          }
+        ],
+        "columnHeaders": [
+          {
+            "fontFamily": "Segoe UI",
+            "fontSize": 10,
+            "fontColor": { "solid": { "color": "#FFFFFF" } },
+            "backColor": { "solid": { "color": "#1F2937" } },
+            "bold": true
+          }
+        ],
+        "values": [
+          {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9,
+            "fontColor": { "solid": { "color": "#FFFFFF" } },
+            "backColor": { "solid": { "color": "#141414" } }
+          }
+        ],
+        "alternatingRows": [
+          {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9,
+            "fontColor": { "solid": { "color": "#FFFFFF" } },
+            "backColor": { "solid": { "color": "#1A1A1A" } }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+metric,value,unit,category,source
+Theoretical Availability,47.0%,%,Percentage KPI,https://www.warpowerindia.com/manpower.php
+Personnel Under Arms,0.4%,%,Percentage KPI,https://www.warpowerindia.com/manpower.php
+Active Army,0.2%,%,Percentage KPI,https://www.warpowerindia.com/manpower.php
+On-Call Paramilitary,0.2%,%,Percentage KPI,https://www.warpowerindia.com/manpower.php
+Total Population,1389637446,persons,Headcount,https://www.warpowerindia.com/manpower.php
+Total Population (% of population),100%,%,Headcount %,https://www.warpowerindia.com/manpower.php
+Available Manpower,653129600,persons,Headcount,https://www.warpowerindia.com/manpower.php
+Available Manpower (% of population),47.0%,%,Headcount %,https://www.warpowerindia.com/manpower.php
+Total Military Personnel (est.),5132000,persons,Headcount,https://www.warpowerindia.com/manpower.php
+Total Military Personnel (est.) (% of population),0.4%,%,Headcount %,https://www.warpowerindia.com/manpower.php
+Active Personnel,1450000,persons,Headcount,https://www.warpowerindia.com/manpower.php
+Active Personnel (% of population),0.1%,%,Headcount %,https://www.warpowerindia.com/manpower.php
+Reserve Personnel,1155000,persons,Headcount,https://www.warpowerindia.com/manpower.php
+Reserve Personnel (% of population),0.1%,%,Headcount %,https://www.warpowerindia.com/manpower.php
+Active Paramilitary,2527000,persons,Headcount,https://www.warpowerindia.com/manpower.php
+Active Paramilitary (% of population),0.2%,%,Headcount %,https://www.warpowerindia.com/manpower.php
+Air Force Personnel,310575,persons,Headcount,https://www.warpowerindia.com/manpower.php
+Air Force Personnel (% of population),0.0%,%,Headcount %,https://www.warpowerindia.com/manpower.php
+Navy Personnel,142252,persons,Headcount,https://www.warpowerindia.com/manpower.php
+Navy Personnel (% of population),0.0%,%,Headcount %,https://www.warpowerindia.com/manpower.php
+Army Personnel,2197117,persons,Headcount,https://www.warpowerindia.com/manpower.php
+Army Personnel (% of population),0.2%,%,Headcount %,https://www.warpowerindia.com/manpower.php

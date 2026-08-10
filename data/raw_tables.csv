@@ -1,0 +1,16 @@
+table_id,row_index,source_url,col_0_era,col_1_,col_0_label,col_1_total_units
+table_1_of_1,0,https://www.warpowerindia.com/,Era,%,,
+table_1_of_1,1,https://www.warpowerindia.com/,Cold War,54,,
+table_1_of_1,2,https://www.warpowerindia.com/,Modern,46,,
+table_1_of_1,0,https://www.warpowerindia.com/airpower.php,,,Label,Total Units
+table_1_of_1,1,https://www.warpowerindia.com/airpower.php,,,Combat / Direct-Attack,666
+table_1_of_1,2,https://www.warpowerindia.com/airpower.php,,,Rotorcraft / Helos,976
+table_1_of_1,3,https://www.warpowerindia.com/airpower.php,,,Transport Fleet,253
+table_1_of_1,4,https://www.warpowerindia.com/airpower.php,,,Trainer Force,461
+table_1_of_1,5,https://www.warpowerindia.com/airpower.php,,,Special Mission / Other,83
+table_1_of_1,0,https://www.warpowerindia.com/navalpower.php,,,Label,Total Units
+table_1_of_1,1,https://www.warpowerindia.com/navalpower.php,,,Submarines,18
+table_1_of_1,2,https://www.warpowerindia.com/navalpower.php,,,Aircraft Carriers,2
+table_1_of_1,3,https://www.warpowerindia.com/navalpower.php,,,Surface Combatants,42
+table_1_of_1,4,https://www.warpowerindia.com/navalpower.php,,,Patrol,136
+table_1_of_1,5,https://www.warpowerindia.com/navalpower.php,,,Other,68
